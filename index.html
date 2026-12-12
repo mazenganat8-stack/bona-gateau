@@ -18,25 +18,44 @@ h1,h2{font-family:"Reem Kufi","Tajawal",sans-serif;line-height:1.2;margin:0}
 .hero .sub{font-size:19px;color:var(--gold);font-weight:700;margin:6px 0 4px}
 .hero p{max-width:34em;margin:10px auto 24px;color:var(--muted)}
 .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
-.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--pink);color:var(--pink);background:transparent}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--pink);color:var(--pink);background:transparent;cursor:pointer;font-family:"Tajawal",sans-serif;font-size:16px}
 .btn.main{background:var(--pink);color:#fff}
+.btn:disabled{opacity:0.5;cursor:not-allowed}
+
+/* لوحة إدارة الصور السرية */
+.admin-box{display:none;background:var(--surface);border:2px dashed var(--pink);border-radius:22px;padding:22px;margin:20px auto;max-width:540px;text-align:center;box-shadow:0 8px 24px rgba(214,51,108,0.08)}
+.admin-box.open{display:block}
+.admin-box h3{font-family:"Reem Kufi",sans-serif;font-size:24px;color:var(--pink);margin:0 0 6px}
+.admin-box p{font-size:14px;color:var(--muted);margin:0 0 14px}
+.field{width:100%;padding:12px 14px;border-radius:14px;border:1.5px solid var(--line);font:500 16px "Tajawal",sans-serif;margin-bottom:10px;background:var(--bg);color:var(--ink)}
+.status-msg{margin-top:12px;font-weight:700;font-size:15px;color:var(--pink)}
+
 .gallery{padding:28px 0 20px}
 .gallery h2{font-size:32px;margin-bottom:14px}
 .chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
 .chip{flex:none;font:700 15px "Tajawal",sans-serif;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
 .chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
-.pic{aspect-ratio:4/5;display:grid;place-items:center;font-size:64px;background:linear-gradient(160deg,var(--pink-soft),var(--surface));background-size:cover;background-position:center}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column;position:relative}
+.pic{aspect-ratio:4/5;display:grid;place-items:center;font-size:64px;background:linear-gradient(160deg,var(--pink-soft),var(--surface));background-size:cover;background-position:center;cursor:pointer}
 .card .body{padding:12px 14px 14px}
 .card h3{font-size:18px;margin:0 0 2px}
 .card .cat{color:var(--muted);font-size:14px;margin:0 0 10px}
 .card a{font-weight:700;color:var(--pink);text-decoration:none;font-size:15px}
+.del-btn{display:none;position:absolute;top:10px;left:10px;background:rgba(200,0,0,0.85);color:#fff;border:none;border-radius:50%;width:32px;height:32px;font-weight:bold;cursor:pointer;z-index:2}
+body.admin-mode .del-btn{display:block}
+.more-wrap{text-align:center;margin-top:24px}
+
+/* نافذة تكبير الصورة */
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.85);z-index:99;place-items:center;padding:16px}
+.modal.open{display:grid}
+.modal img{max-width:100%;max-height:85vh;border-radius:14px}
+
 .contact{margin:30px 0 0;padding:34px 0 40px;background:var(--pink-soft);text-align:center}
 .contact h2{font-size:30px;margin-bottom:8px}
 .nums{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
 .nums a{direction:ltr;font-weight:700;font-size:20px;text-decoration:none;padding:10px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
-footer{text-align:center;padding:16px;color:var(--muted);font-size:14px}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:14px;user-select:none;cursor:pointer}
 </style>
 </head>
 <body>
@@ -55,6 +74,23 @@ footer{text-align:center;padding:16px;color:var(--muted);font-size:14px}
     <a class="btn main" href="#gallery">شاهد الكيكات</a>
     <a class="btn" href="#contact">اطلب كيكتك</a>
   </div>
+
+  <!-- لوحة إدارة الصور (تظهر لك وحدك) -->
+  <div class="admin-box" id="adminBox">
+    <h3>إدارة الصور</h3>
+    <p>تظهر لك هذه اللوحة وحدك. اختر القسم ثم اختر الصور من جوالك.</p>
+    <input type="password" id="ghToken" class="field" placeholder="الصق رمز الأمان (Token) هنا مرة واحدة فقط">
+    <select id="catSelect" class="field">
+      <option value="الزفاف">الزفاف</option>
+      <option value="الخطوبة">الخطوبة</option>
+      <option value="أعياد الميلاد">أعياد الميلاد</option>
+      <option value="مناسبات خاصة">مناسبات خاصة</option>
+    </select>
+    <input type="text" id="titleInput" class="field" placeholder="اسم الكيكة (اختياري)">
+    <input type="file" id="fileInput" accept="image/*" multiple style="display:none">
+    <button class="btn main" id="pickBtn" type="button">اختر الصور وانشرها</button>
+    <div class="status-msg" id="statusMsg"></div>
+  </div>
 </header>
 
 <main class="wrap">
@@ -62,8 +98,13 @@ footer{text-align:center;padding:16px;color:var(--muted);font-size:14px}
     <h2>معرض الكيك</h2>
     <div class="chips" id="chips"></div>
     <div class="grid" id="grid"></div>
+    <div class="more-wrap" id="moreWrap"></div>
   </section>
 </main>
+
+<div class="modal" id="modal" onclick="this.classList.remove('open')">
+  <img id="modalImg" src="" alt="">
+</div>
 
 <section class="contact" id="contact">
   <div class="wrap">
@@ -79,43 +120,249 @@ footer{text-align:center;padding:16px;color:var(--muted);font-size:14px}
     </div>
   </div>
 </section>
-<footer>© بونا جاتوه</footer>
+<footer id="footerTap">© بونا جاتوه</footer>
 
 <script>
-const demo=[
+const OWNER = "mazenganat8-stack";
+const REPO = "bona-gateau";
+const DATA_FILE = "photos.json";
+
+const demo = [
   {t:"كيك زفاف ثلاثي الطوابق",c:"الزفاف",e:"🎂"},{t:"قوس الزفاف الأبيض",c:"الزفاف",e:"💍"},
   {t:"كيك زفاف بالويفر",c:"الزفاف",e:"🤍"},{t:"كيك الخطوبة الوردي",c:"الخطوبة",e:"🌸"},
   {t:"كيك خطوبة بتفاصيل ذهبية",c:"الخطوبة",e:"✨"},{t:"كيك عيد ميلاد للأطفال",c:"أعياد الميلاد",e:"🎈"},
   {t:"كيك عيد ميلاد بتصميم خاص",c:"أعياد الميلاد",e:"🧁"},{t:"كيك التخرج والنجاح",c:"مناسبات خاصة",e:"🎓"}
 ];
-// أضف صورك هنا: ضع الصور داخل مجلد اسمه images بجانب هذا الملف، وأضف سطرًا لكل صورة.
-// مثال: {src:"images/cake1.jpg", t:"كيك زفاف ثلاثي", c:"الزفاف"},
-// الأقسام: الزفاف، الخطوبة، أعياد الميلاد، مناسبات خاصة
-const photos=[
-];
-const chips=document.getElementById("chips"),grid=document.getElementById("grid");
-const items=()=>photos.length?photos:demo;
-const wa=t=>"https://wa.me/218947450303?text="+encodeURIComponent("مرحبًا، أريد كيكة مثل: "+t);
-function show(cat){
-  const all=items();
-  if(cat!=="الكل"&&!all.some(x=>x.c===cat))cat="الكل";
-  chips.innerHTML="";
-  ["الكل",...new Set(all.map(x=>x.c))].forEach(c=>{
-    const b=document.createElement("button");b.className="chip";b.textContent=c;
-    b.setAttribute("aria-pressed",c===cat);b.onclick=()=>show(c);chips.append(b);
+
+let photos = [];
+let currentCat = "الكل";
+let visibleCount = 24;
+
+const chips = document.getElementById("chips");
+const grid = document.getElementById("grid");
+const moreWrap = document.getElementById("moreWrap");
+const adminBox = document.getElementById("adminBox");
+const tokenInput = document.getElementById("ghToken");
+const statusMsg = document.getElementById("statusMsg");
+const pickBtn = document.getElementById("pickBtn");
+const fileInput = document.getElementById("fileInput");
+
+// تفعيل وضع الإدارة عند إضافة ?admin للرابط أو الضغط 5 مرات على الفوتر
+function openAdmin() {
+  adminBox.classList.add("open");
+  document.body.classList.add("admin-mode");
+  const saved = localStorage.getItem("bona_gh_token");
+  if (saved) tokenInput.value = saved;
+  show(currentCat);
+}
+if (location.search.includes("admin")) openAdmin();
+let taps = 0;
+document.getElementById("footerTap").onclick = () => {
+  taps++;
+  if (taps >= 5) { openAdmin(); adminBox.scrollIntoView({behavior:"smooth"}); }
+};
+tokenInput.onchange = () => localStorage.setItem("bona_gh_token", tokenInput.value.trim());
+
+const wa = t => "https://wa.me/218947450303?text=" + encodeURIComponent("مرحبًا، أريد كيكة مثل: " + t);
+
+function show(cat) {
+  currentCat = cat;
+  const all = photos.length ? photos : demo;
+  if (cat !== "الكل" && !all.some(x => x.c === cat)) currentCat = "الكل";
+  chips.innerHTML = "";
+  ["الكل", ...new Set(all.map(x => x.c))].forEach(c => {
+    const b = document.createElement("button");
+    b.className = "chip";
+    b.textContent = c;
+    b.setAttribute("aria-pressed", c === currentCat);
+    b.onclick = () => { visibleCount = 24; show(c); };
+    chips.append(b);
   });
-  grid.innerHTML="";
-  all.filter(x=>cat==="الكل"||x.c===cat).forEach(x=>{
-    const d=document.createElement("article");d.className="card";
-    const p=document.createElement("div");p.className="pic";
-    if(x.src){p.style.backgroundImage="url('"+x.src+"')";p.setAttribute("role","img");p.setAttribute("aria-label",x.t)}else p.textContent=x.e;
-    const b=document.createElement("div");b.className="body";
-    b.innerHTML="<h3></h3><p class='cat'></p><a target='_blank' rel='noopener'>اطلب مثلها</a>";
-    b.querySelector("h3").textContent=x.t;b.querySelector(".cat").textContent=x.c;b.querySelector("a").href=wa(x.t);
-    d.append(p,b);grid.append(d);
+
+  const filtered = all.filter(x => currentCat === "الكل" || x.c === currentCat);
+  const toShow = filtered.slice(0, visibleCount);
+  grid.innerHTML = "";
+  toShow.forEach((x) => {
+    const d = document.createElement("article");
+    d.className = "card";
+    const p = document.createElement("div");
+    p.className = "pic";
+    if (x.src) {
+      p.style.backgroundImage = "url('" + x.src + "')";
+      p.onclick = () => {
+        document.getElementById("modalImg").src = x.src;
+        document.getElementById("modal").classList.add("open");
+      };
+    } else {
+      p.textContent = x.e;
+    }
+    const b = document.createElement("div");
+    b.className = "body";
+    b.innerHTML = "<h3></h3><p class='cat'></p><a target='_blank' rel='noopener'>اطلب مثلها</a>";
+    b.querySelector("h3").textContent = x.t;
+    b.querySelector(".cat").textContent = x.c;
+    b.querySelector("a").href = wa(x.t);
+
+    if (photos.length && x.src) {
+      const del = document.createElement("button");
+      del.className = "del-btn";
+      del.textContent = "×";
+      del.title = "حذف الصورة";
+      del.onclick = () => deletePhoto(x);
+      d.append(del);
+    }
+    d.append(p, b);
+    grid.append(d);
+  });
+
+  moreWrap.innerHTML = "";
+  if (filtered.length > visibleCount) {
+    const mb = document.createElement("button");
+    mb.className = "btn";
+    mb.textContent = `عرض المزيد (${filtered.length - visibleCount} متبقية)`;
+    mb.onclick = () => { visibleCount += 24; show(currentCat); };
+    moreWrap.append(mb);
+  }
+}
+
+// جلب الصور المحفوظة من GitHub
+async function loadPhotos() {
+  try {
+    const res = await fetch(`https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${DATA_FILE}?t=${Date.now()}`);
+    if (res.ok) {
+      photos = await res.json();
+    }
+  } catch (e) {}
+  show("الكل");
+}
+
+// ضغط الصورة تلقائياً قبل الرفع (لتتحمل 1000+ صورة بسرعة)
+function compressImage(file) {
+  return new Promise((resolve) => {
+    const reader = new FileReader();
+    reader.onload = (e) => {
+      const img = new Image();
+      img.onload = () => {
+        const canvas = document.createElement("canvas");
+        const maxW = 900;
+        let w = img.width, h = img.height;
+        if (w > maxW) { h = Math.round(h * (maxW / w)); w = maxW; }
+        canvas.width = w; canvas.height = h;
+        canvas.getContext("2d").drawImage(img, 0, 0, w, h);
+        const dataUrl = canvas.toDataURL("image/jpeg", 0.78);
+        resolve(dataUrl.split(",")[1]);
+      };
+      img.src = e.target.result;
+    };
+    reader.readAsDataURL(file);
   });
 }
-show("الكل");
+
+async function ghRequest(path, method = "GET", body = null, token) {
+  const opts = {
+    method,
+    headers: {
+      "Authorization": `token ${token}`,
+      "Accept": "application/vnd.github.v3+json",
+      "Content-Type": "application/json"
+    }
+  };
+  if (body) opts.body = JSON.stringify(body);
+  return fetch(`https://api.github.com/repos/${OWNER}/${REPO}/contents/${path}`, opts);
+}
+
+pickBtn.onclick = () => {
+  const token = tokenInput.value.trim();
+  if (!token) {
+    statusMsg.textContent = "يرجى لصق رمز الأمان (Token) في الخانة الأولى أولاً!";
+    return;
+  }
+  localStorage.setItem("bona_gh_token", token);
+  fileInput.click();
+};
+
+fileInput.onchange = async () => {
+  const files = Array.from(fileInput.files);
+  if (!files.length) return;
+  const token = tokenInput.value.trim();
+  const cat = document.getElementById("catSelect").value;
+  const customTitle = document.getElementById("titleInput").value.trim();
+
+  pickBtn.disabled = true;
+  let uploadedCount = 0;
+
+  for (let i = 0; i < files.length; i++) {
+    statusMsg.textContent = `جارٍ ضغط ورفع صورة ${i + 1} من ${files.length}...`;
+    try {
+      const base64 = await compressImage(files[i]);
+      const fileName = `images/cake_${Date.now()}_${i}.jpg`;
+      const upRes = await ghRequest(fileName, "PUT", {
+        message: `Add ${fileName}`,
+        content: base64
+      }, token);
+
+      if (upRes.ok) {
+        const rawUrl = `https://raw.githubusercontent.com/${OWNER}/${REPO}/main/${fileName}`;
+        photos.unshift({
+          src: rawUrl,
+          path: fileName,
+          t: customTitle || `كيكة ${cat}`,
+          c: cat
+        });
+        uploadedCount++;
+      } else {
+        const err = await upRes.json();
+        statusMsg.textContent = "خطأ في الرمز أو الصلاحيات: " + (err.message || upRes.status);
+        pickBtn.disabled = false;
+        return;
+      }
+    } catch (e) {
+      statusMsg.textContent = "حدث خطأ في الاتصال أثناء الرفع.";
+    }
+  }
+
+  if (uploadedCount > 0) {
+    statusMsg.textContent = "جارٍ حفظ القائمة النهائية...";
+    let sha = null;
+    const getRes = await ghRequest(DATA_FILE, "GET", null, token);
+    if (getRes.ok) {
+      const data = await getRes.json();
+      sha = data.sha;
+    }
+    const jsonBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(photos, null, 2))));
+    const saveBody = { message: "Update photos list", content: jsonBase64 };
+    if (sha) saveBody.sha = sha;
+    await ghRequest(DATA_FILE, "PUT", saveBody, token);
+
+    statusMsg.textContent = `تم نشر ${uploadedCount} صورة بنجاح! يشاهدها الجميع الآن 🎉`;
+    document.getElementById("titleInput").value = "";
+    fileInput.value = "";
+    show(currentCat);
+  }
+  pickBtn.disabled = false;
+};
+
+async function deletePhoto(item) {
+  if (!confirm("هل تريد حذف هذه الصورة من المعرض؟")) return;
+  const token = tokenInput.value.trim();
+  if (!token) { alert("أدخل رمز الأمان أولاً"); return; }
+  statusMsg.textContent = "جارٍ الحذف...";
+  photos = photos.filter(p => p.src !== item.src);
+  const getRes = await ghRequest(DATA_FILE, "GET", null, token);
+  if (getRes.ok) {
+    const data = await getRes.json();
+    const jsonBase64 = btoa(unescape(encodeURIComponent(JSON.stringify(photos, null, 2))));
+    await ghRequest(DATA_FILE, "PUT", {
+      message: "Delete photo",
+      content: jsonBase64,
+      sha: data.sha
+    }, token);
+  }
+  statusMsg.textContent = "تم حذف الصورة.";
+  show(currentCat);
+}
+
+loadPhotos();
 </script>
 </body>
 </html>

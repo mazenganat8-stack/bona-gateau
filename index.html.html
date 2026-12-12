@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>بونا جاتوه | VIP Cake Designer</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@600;700&family=Tajawal:wght@400;500;700&display=swap">
+<style>
+:root{--bg:#fff6f8;--surface:#fff;--ink:#4a1f2e;--muted:#8a6372;--pink:#d6336c;--pink-soft:#fde3ec;--gold:#b98512;--line:#f0d5de}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.7 "Tajawal",system-ui,sans-serif}
+a{color:inherit}
+.wrap{max-width:1040px;margin:0 auto;padding:0 20px}
+h1,h2{font-family:"Reem Kufi","Tajawal",sans-serif;line-height:1.2;margin:0}
+.hero{padding:44px 0 36px;text-align:center}
+.hero svg{width:150px;height:auto;display:block;margin:0 auto 14px}
+.hero h1{font-size:clamp(46px,13vw,84px);font-weight:700;color:var(--pink)}
+.hero .sub{font-size:19px;color:var(--gold);font-weight:700;margin:6px 0 4px}
+.hero p{max-width:34em;margin:10px auto 24px;color:var(--muted)}
+.btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 24px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--pink);color:var(--pink);background:transparent}
+.btn.main{background:var(--pink);color:#fff}
+.gallery{padding:28px 0 20px}
+.gallery h2{font-size:32px;margin-bottom:14px}
+.chips{display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;margin-bottom:18px}
+.chip{flex:none;font:700 15px "Tajawal",sans-serif;padding:8px 18px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--pink);border-color:var(--pink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:16px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/5;display:grid;place-items:center;font-size:64px;background:linear-gradient(160deg,var(--pink-soft),var(--surface));background-size:cover;background-position:center}
+.card .body{padding:12px 14px 14px}
+.card h3{font-size:18px;margin:0 0 2px}
+.card .cat{color:var(--muted);font-size:14px;margin:0 0 10px}
+.card a{font-weight:700;color:var(--pink);text-decoration:none;font-size:15px}
+.contact{margin:30px 0 0;padding:34px 0 40px;background:var(--pink-soft);text-align:center}
+.contact h2{font-size:30px;margin-bottom:8px}
+.nums{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.nums a{direction:ltr;font-weight:700;font-size:20px;text-decoration:none;padding:10px 20px;border-radius:14px;background:var(--surface);border:1px solid var(--line)}
+footer{text-align:center;padding:16px;color:var(--muted);font-size:14px}
+</style>
+</head>
+<body>
+<header class="hero wrap">
+  <svg viewBox="0 0 150 130" aria-hidden="true">
+    <circle cx="75" cy="14" r="8" fill="#d6336c"/>
+    <rect x="52" y="24" width="46" height="26" rx="8" fill="#fde3ec" stroke="#d6336c" stroke-width="3"/>
+    <rect x="34" y="52" width="82" height="30" rx="9" fill="#fde3ec" stroke="#b98512" stroke-width="3"/>
+    <rect x="14" y="84" width="122" height="34" rx="10" fill="#fde3ec" stroke="#d6336c" stroke-width="3"/>
+    <path d="M22 100h106M42 67h66" stroke="#b98512" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 9"/>
+  </svg>
+  <h1>بونا جاتوه</h1>
+  <div class="sub">VIP Cake Designer</div>
+  <p>تصميم كيك للأفراح والمناسبات، بتفاصيل تُصنع باليد وطعم يبقى في الذاكرة.</p>
+  <div class="btns">
+    <a class="btn main" href="#gallery">شاهد الكيكات</a>
+    <a class="btn" href="#contact">اطلب كيكتك</a>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="gallery" id="gallery">
+    <h2>معرض الكيك</h2>
+    <div class="chips" id="chips"></div>
+    <div class="grid" id="grid"></div>
+  </section>
+</main>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <h2>للتواصل والطلب</h2>
+    <p>أرسل لنا فكرتك أو صورة تعجبك، ونحوّلها إلى كيكة.<br>المحل في طرابلس.</p>
+    <div class="nums"><a href="tel:+218947450303">0947450303</a></div>
+    <div class="btns">
+      <a class="btn main" href="https://wa.me/218947450303">واتساب</a>
+      <a class="btn main" href="https://maps.app.goo.gl/ZjhkUbcCRjy3te7k7" target="_blank" rel="noopener">موقع المحل على الخريطة</a>
+      <a class="btn" href="https://www.instagram.com/bonagateau" target="_blank" rel="noopener">إنستغرام</a>
+      <a class="btn" href="https://www.facebook.com/share/1CVeg8bvLj/" target="_blank" rel="noopener">فيسبوك</a>
+      <a class="btn" href="https://www.tiktok.com/@monirazwait" target="_blank" rel="noopener">تيك توك</a>
+    </div>
+  </div>
+</section>
+<footer>© بونا جاتوه</footer>
+
+<script>
+const demo=[
+  {t:"كيك زفاف ثلاثي الطوابق",c:"الزفاف",e:"🎂"},{t:"قوس الزفاف الأبيض",c:"الزفاف",e:"💍"},
+  {t:"كيك زفاف بالويفر",c:"الزفاف",e:"🤍"},{t:"كيك الخطوبة الوردي",c:"الخطوبة",e:"🌸"},
+  {t:"كيك خطوبة بتفاصيل ذهبية",c:"الخطوبة",e:"✨"},{t:"كيك عيد ميلاد للأطفال",c:"أعياد الميلاد",e:"🎈"},
+  {t:"كيك عيد ميلاد بتصميم خاص",c:"أعياد الميلاد",e:"🧁"},{t:"كيك التخرج والنجاح",c:"مناسبات خاصة",e:"🎓"}
+];
+// أضف صورك هنا: ضع الصور داخل مجلد اسمه images بجانب هذا الملف، وأضف سطرًا لكل صورة.
+// مثال: {src:"images/cake1.jpg", t:"كيك زفاف ثلاثي", c:"الزفاف"},
+// الأقسام: الزفاف، الخطوبة، أعياد الميلاد، مناسبات خاصة
+const photos=[
+];
+const chips=document.getElementById("chips"),grid=document.getElementById("grid");
+const items=()=>photos.length?photos:demo;
+const wa=t=>"https://wa.me/218947450303?text="+encodeURIComponent("مرحبًا، أريد كيكة مثل: "+t);
+function show(cat){
+  const all=items();
+  if(cat!=="الكل"&&!all.some(x=>x.c===cat))cat="الكل";
+  chips.innerHTML="";
+  ["الكل",...new Set(all.map(x=>x.c))].forEach(c=>{
+    const b=document.createElement("button");b.className="chip";b.textContent=c;
+    b.setAttribute("aria-pressed",c===cat);b.onclick=()=>show(c);chips.append(b);
+  });
+  grid.innerHTML="";
+  all.filter(x=>cat==="الكل"||x.c===cat).forEach(x=>{
+    const d=document.createElement("article");d.className="card";
+    const p=document.createElement("div");p.className="pic";
+    if(x.src){p.style.backgroundImage="url('"+x.src+"')";p.setAttribute("role","img");p.setAttribute("aria-label",x.t)}else p.textContent=x.e;
+    const b=document.createElement("div");b.className="body";
+    b.innerHTML="<h3></h3><p class='cat'></p><a target='_blank' rel='noopener'>اطلب مثلها</a>";
+    b.querySelector("h3").textContent=x.t;b.querySelector(".cat").textContent=x.c;b.querySelector("a").href=wa(x.t);
+    d.append(p,b);grid.append(d);
+  });
+}
+show("الكل");
+</script>
+</body>
+</html>
